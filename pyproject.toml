@@ -1,0 +1,27 @@
+[project]
+name = "swipecut"
+version = "0.1.0"
+description = "Swipe-to-approve decision layer for AI story → video pipelines"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "python-multipart>=0.0.9",
+  "mcp>=1.9",
+  "httpx>=0.27",
+]
+
+[project.scripts]
+swipecut = "swipecut.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["swipecut*"]
+
+[tool.setuptools.package-data]
+swipecut = ["web/*", "web/**/*"]

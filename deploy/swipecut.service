@@ -1,0 +1,18 @@
+# systemd unit. Install as a user service:
+#   mkdir -p ~/.config/systemd/user && cp deploy/swipecut.service ~/.config/systemd/user/
+#   edit WorkingDirectory below, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now swipecut
+#   loginctl enable-linger $USER    # keep it running when you are logged out (may need sudo)
+[Unit]
+Description=swipecut review engine
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/swipecut
+ExecStart=%h/swipecut/.venv/bin/swipecut serve
+Restart=on-failure
+RestartSec=5
+MemoryMax=300M
+
+[Install]
+WantedBy=default.target

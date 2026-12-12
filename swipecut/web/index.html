@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>swipecut</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <div class="wordmark big">swipe<span>/</span>cut</div>
+    <p class="muted">Review what your pipeline makes.</p>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Enter</button>
+    <p id="login-error" class="error" hidden></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="wordmark">swipe<span>/</span>cut</div>
+    <div id="conn" class="conn" title="connection"></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="stories" class="tab active"><span class="ic">¶</span><span class="lbl">Stories</span><b class="badge"></b></button>
+    <button data-tab="videos" class="tab"><span class="ic">▶</span><span class="lbl">Videos</span><b class="badge"></b></button>
+    <button data-tab="prep" class="tab"><span class="ic">◔</span><span class="lbl">In prep</span><b class="badge"></b></button>
+    <button data-tab="validated" class="tab"><span class="ic">✓</span><span class="lbl">Validated</span><b class="badge"></b></button>
+    <button data-tab="issues" class="tab"><span class="ic">!</span><span class="lbl">Issues</span><b class="badge alert"></b></button>
+  </nav>
+
+  <main class="views">
+    <section class="view deck-view active" id="view-stories">
+      <div class="deck" id="deck-stories"></div>
+      <div class="actions">
+        <button class="act reject" data-act="reject" title="Reject (←)">✕</button>
+        <button class="act rewind" data-act="rewind" title="Rewind (Z)">↺</button>
+        <button class="act changes" data-act="changes" title="Ask for changes (↑)">✎</button>
+        <button class="act approve" data-act="approve" title="Approve (→)">✓</button>
+      </div>
+      <div class="waiting" id="waiting-stories"></div>
+    </section>
+
+    <section class="view deck-view" id="view-videos">
+      <div class="deck" id="deck-videos"></div>
+      <div class="actions">
+        <button class="act reject" data-act="reject" title="Reject (←)">✕</button>
+        <button class="act rewind" data-act="rewind" title="Rewind (Z)">↺</button>
+        <button class="act changes" data-act="changes" title="Ask for changes (↑)">✎</button>
+        <button class="act approve" data-act="approve" title="Approve (→)">✓</button>
+      </div>
+      <div class="waiting" id="waiting-videos"></div>
+    </section>
+
+    <section class="view list-view" id="view-prep"><div class="list" id="list-prep"></div></section>
+    <section class="view list-view" id="view-validated"><div class="list" id="list-validated"></div></section>
+    <section class="view list-view" id="view-issues"><div class="list" id="list-issues"></div></section>
+  </main>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <form class="sheet-card" id="sheet-form">
+    <div class="sheet-grip"></div>
+    <h3>What should change?</h3>
+    <p class="muted small" id="sheet-target"></p>
+    <div class="chips" id="sheet-chips"></div>
+    <textarea id="sheet-note" rows="4" placeholder="Tell the AI what to change… (your keyboard's mic works here)"></textarea>
+    <div class="sheet-row">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn changes-btn">Send to AI</button>
+    </div>
+  </form>
+</div>
+
+<div id="player" class="player" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="player-card"><video id="player-video" controls playsinline></video>
+    <button class="btn ghost" data-close>Close</button></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
